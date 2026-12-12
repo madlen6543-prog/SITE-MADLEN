@@ -206,13 +206,7 @@
         initFirebase();
 
         function buildGoogleCalendarUrl() {
-            const title = encodeURIComponent("הדרכת לייב: BEST OF YOU 2027 עם מדלן פריד");
-            const details = encodeURIComponent(
-                "הדרכה חינמית בזום (30.12 ב-19:00).\nקישור הזום יישלח בקבוצת הווצאפ:\nhttps://chat.whatsapp.com/EDaM5pcnx85GXnkkJNQSt5?s=cl&p=i&iam=2"
-            );
-            const location = encodeURIComponent("שידור חי בזום");
-            const dates = "20261230T170000Z/20261230T184500Z";
-            return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
+            return "https://calendar.app.google/sKvBf4Tu4VWubmqu6";
         }
         document.getElementById("gcal-btn").href = buildGoogleCalendarUrl();
 
