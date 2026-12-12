@@ -1,1 +1,349 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>הסכם ליווי אישי - מדלן פריד</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            font-family: 'Assistant', sans-serif;
+            background: #f8f7fc;
+            color: #1e293b;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        input {
+            font-size: 16px !important;
+        }
+        .header-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #9333ea, #ec4899, #3b82f6);
+            border-radius: 999px;
+        }
+        .section-title {
+            border-right: 4px solid #7e22ce;
+            padding-right: 12px;
+            color: #4c1d95;
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+        }
+        #signature-pad {
+            touch-action: none;
+            cursor: crosshair;
+            background: #ffffff;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .paper-card { box-shadow: none !important; border: none !important; }
+        }
+    </style>
+</head>
+<body class="py-6 px-3 sm:px-6 min-h-screen" dir="rtl">
 
+    <div class="max-w-3xl mx-auto">
+        <!-- Main Agreement Card -->
+        <div id="agreement-card" class="paper-card bg-white rounded-3xl shadow-xl border border-purple-100 p-6 sm:p-10 space-y-7">
+            
+            <!-- Header -->
+            <div class="text-center space-y-2">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-purple-900">הסכם ליווי אישי</h1>
+                <p class="text-purple-700 font-semibold text-base sm:text-lg">מדלן פריד | לבטא את עצמך באותנטיות</p>
+                <div class="header-bar w-full mt-4"></div>
+            </div>
+
+            <!-- Intro -->
+            <div class="space-y-3 text-slate-700 leading-relaxed text-base">
+                <p class="font-bold text-slate-900 text-lg">איזה כיף שהצטרפת!</p>
+                <p>
+                    אני כאן כדי ללוות אותך במסע שבו נחזק יחד את הביטחון העצמי ונגיע לביטוי חופשי, משוחרר ואותנטי.
+                    המטרה שלנו היא שתלמד/י להקשיב לקול הפנימי שלך, להרגיש בנוח בתוך קבוצה ולהביא את מי שאת/ה באמת מול אנשים – בצורה בטוחה ונינוחה.
+                </p>
+                <p>כדי שנוכל ליצור יחד תהליך מקצועי ובטוח, כעת נגדיר את הגבולות וההסכמות בינינו מראש.</p>
+            </div>
+
+            <!-- Program Frame -->
+            <div>
+                <h2 class="section-title">מסגרת התוכנית</h2>
+                <ul class="space-y-2 text-slate-700 list-disc list-inside leading-relaxed">
+                    <li><strong>מפגשים:</strong> הליווי כולל 8 מפגשים אישיים, אחת לשבוע, למשך 60 דקות מלאות לכל מפגש (למשך חודשיים).</li>
+                    <li><strong>מיקום וזמן:</strong> המפגשים יתקיימו אונליין ב-Zoom / Google Meet.</li>
+                    <li><strong>קביעת פגישות:</strong> כל פגישה נקבעת ומתואמת שבוע מראש, כדי לאפשר שריון מסודר של הזמן ביומן.</li>
+                    <li><strong>המשכיות התהליך:</strong> בסוף המפגש האחרון נבדוק יחד את ההתקדמות והפערים, ונבחן אפשרות להמשך ליווי לפי הצורך.</li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div>
+                <h2 class="section-title">ליווי בין הפגישות</h2>
+                <ul class="space-y-2 text-slate-700 list-disc list-inside leading-relaxed">
+                    <li><strong>זמינות בוואטסאפ:</strong> מענה לשאלות, עדכונים ושיתופים בימים א'-ה' בשעות הפעילות (09:00–19:00, לא כולל סופי שבוע וחגים).</li>
+                </ul>
+            </div>
+
+            <!-- Mutual Responsibility -->
+            <div class="space-y-4">
+                <h2 class="section-title">אחריות הדדית</h2>
+                <div class="grid sm:grid-cols-2 gap-4 bg-purple-50/70 border border-purple-200 rounded-2xl p-5 text-sm sm:text-base">
+                    <div class="space-y-1.5">
+                        <div class="font-extrabold text-purple-950">התחייבות שלי בתוכנית:</div>
+                        <p class="text-slate-700 leading-relaxed">להביא ידע, כלים, הקשבה ונוכחות מלאה. אני הולכת איתך יד ביד לאורך כל הדרך.</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="font-extrabold text-purple-950">התחייבות שלך בתוכנית:</div>
+                        <p class="text-slate-700 leading-relaxed">להגיע בזמן, לבצע את המשימות, לפעול באומץ גם כשלא תמיד קל ולשתף אותי בפתיחות – כדי לאפשר לתהליך להעמיק ולהצליח.</p>
+                    </div>
+                </div>
+                <div class="bg-rose-50/80 border-r-4 border-rose-300 rounded-xl p-4 text-center italic text-rose-900 font-medium">
+                    "ההצלחה שלך תלויה במידת היישום שלך ביום-יום. אני לא יכולה לעשות את העבודה במקומך – אבל אני כן הולכת יד ביד איתך כל הדרך."
+                </div>
+            </div>
+
+            <!-- Cancellations -->
+            <div>
+                <h2 class="section-title">ביטולים ודחיות</h2>
+                <ul class="space-y-2 text-slate-700 list-disc list-inside leading-relaxed">
+                    <li>ניתן לבטל או להזיז פגישה ללא חיוב עד 24 שעות מראש.</li>
+                    <li>ביטול פחות מ-24 שעות מראש ייחשב כפגישה שבוצעה ותחויב במלואה.</li>
+                </ul>
+            </div>
+
+            <!-- Confidentiality -->
+            <div>
+                <h2 class="section-title">סודיות והצהרה מקצועית</h2>
+                <p class="text-slate-700 leading-relaxed">
+                    <strong>סודיות ופרטיות:</strong> כל המידע שאת/ה משתף/ת בתהליך נשאר חסוי לחלוטין. המרחב שלנו הוא מרחב בטוח ונטול שיפוטיות.
+                </p>
+            </div>
+
+            <!-- Payment -->
+            <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 space-y-2">
+                <div class="font-extrabold text-blue-950 text-lg">תשלום והחזרים</div>
+                <p class="text-slate-700 leading-relaxed">
+                    התשלום על התוכנית כולה מתבצע מראש בתשלום אחד לפי הסכום של <strong>3,600 ש"ח</strong> (או במקדמה כפי שסוכם).
+                    ניתן לבטל את ההשתתפות ולקבל החזר כספי מלא עד למועד המפגש הראשון.
+                </p>
+            </div>
+
+            <!-- Signing Form -->
+            <form id="signForm" class="pt-4 border-t border-slate-200 space-y-5">
+                <h2 class="section-title">פרטים, אישור וחתימה</h2>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">שם מלא *</label>
+                        <input type="text" id="fullName" required placeholder="שם פרטי ומשפחה"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">טלפון *</label>
+                        <input type="tel" id="phone" required placeholder="050-0000000"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none text-left" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">אימייל (לקבלת עותק ההסכם) *</label>
+                        <input type="email" id="email" required placeholder="name@example.com"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none text-left" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">תעודת זהות *</label>
+                        <input type="text" id="idNumber" required inputmode="numeric" pattern="[0-9]{8,9}" placeholder="9 ספרות"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none text-left" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">עיר מגורים *</label>
+                        <input type="text" id="city" required placeholder="למשל: תל אביב"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">תאריך יום הולדת</label>
+                        <input type="date" id="birthday"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none">
+                    </div>
+                </div>
+
+                <!-- Confirmation Checkbox -->
+                <label class="flex items-start gap-3 bg-purple-50/50 border border-purple-200 rounded-2xl p-4 cursor-pointer">
+                    <input type="checkbox" id="agreeCheck" required class="mt-1 w-5 h-5 accent-purple-700 rounded shrink-0">
+                    <span class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                        אני מאשר/ת כי קראתי את תנאי ההסכם, הם ברורים לי ואני מתחייב/ת לפעול לפיהם ביושרה, לעשות כמיטב יכולתי לבחור בעצמי, לשים את עצמי במקום הראשון ולהיות נאמנ/ה לעצמי גם כשלפעמים זה לא נוח.
+                    </span>
+                </label>
+
+                <!-- Signature Pad -->
+                <div class="space-y-2 no-print">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-sm font-bold text-slate-700">חתימה דיגיטלית (באצבע או בעכבר) *</label>
+                        <button type="button" onclick="clearSignature()" class="text-xs font-bold text-purple-700 hover:text-purple-900 underline">נקה חתימה</button>
+                    </div>
+                    <div class="border-2 border-dashed border-purple-300 rounded-2xl overflow-hidden bg-white">
+                        <canvas id="signature-pad" class="w-full h-40 block"></canvas>
+                    </div>
+                    <p id="sig-error" class="text-xs text-red-600 font-bold hidden">נא לחתום בתוך המסגרת לפני השליחה.</p>
+                </div>
+
+                <!-- Printed Signature Preview -->
+                <div id="print-sig-preview" class="hidden space-y-2 pt-2">
+                    <div class="text-sm font-bold text-slate-700">חתימה ותאריך: <span id="signed-date-text"></span></div>
+                    <img id="signed-img-preview" class="h-24 border border-slate-200 rounded-xl p-1 bg-white" alt="חתימה">
+                </div>
+
+                <button type="submit" id="submitBtn" class="no-print w-full bg-gradient-to-r from-purple-700 via-fuchsia-600 to-indigo-600 hover:opacity-95 text-white font-extrabold text-lg py-4 rounded-2xl shadow-lg transition-all">
+                    אישור ושליחת ההסכם החתום ✍️
+                </button>
+            </form>
+
+            <!-- Footer -->
+            <div class="pt-4 border-t border-slate-200 text-center space-y-2 text-sm text-slate-600">
+                <p>עצם הבחירה לצאת למסע כזה היא כבר צעד אמיץ, ויש סיבה אמיתית להיות גאה בעצמך כבר עכשיו.</p>
+                <p class="font-bold text-purple-900">באהבה גדולה, מדלן פריד | מלווה לביטחון עצמי וביטוי משוחרר ואותנטי</p>
+            </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div id="success-card" class="hidden bg-white rounded-3xl shadow-xl border border-emerald-200 p-8 sm:p-12 text-center space-y-5 mt-6">
+            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl font-black">✓</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ההסכם נחתם ונשלח בהצלחה! 🎉</h2>
+            <p class="text-slate-600 max-w-md mx-auto leading-relaxed">
+                תודה רבה! הפרטים והחתימה שלך נקלטו אצל מדלן ועותק יישלח אלייך למייל שהזנת.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2 no-print">
+                <button onclick="window.print()" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-6 py-3 rounded-xl transition-all">
+                    הדפסה / שמירה כ-PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // הדביקי כאן את כתובת ה-Webhook החדשה מ-Make של תרחיש ההסכמים
+        const SIGN_MAKE_WEBHOOK_URL = "https://hook.eu2.make.com/p3fasa78hnq16m0jli8iod492zlqdgrb";
+
+        // מילוי אוטומטי של שם וטלפון מתוך הקישור (למשל ?name=...&phone=...)
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('name')) document.getElementById('fullName').value = params.get('name');
+            if (params.get('phone')) document.getElementById('phone').value = params.get('phone');
+            if (params.get('email')) document.getElementById('email').value = params.get('email');
+            resizeCanvas();
+        });
+
+        // Signature Pad Logic
+        const canvas = document.getElementById('signature-pad');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        let hasSigned = false;
+
+        let lastCanvasWidth = 0;
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            const rect = canvas.getBoundingClientRect();
+            if (!rect.width || Math.abs(rect.width - lastCanvasWidth) < 2) return;
+            lastCanvasWidth = rect.width;
+            const prevData = hasSigned ? canvas.toDataURL() : null;
+            canvas.width = rect.width * ratio;
+            canvas.height = rect.height * ratio;
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            ctx.strokeStyle = '#1e1b4b';
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if (prevData) {
+                const img = new Image();
+                img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+                img.src = prevData;
+            }
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDraw(e) {
+            drawing = true;
+            hasSigned = true;
+            document.getElementById('sig-error').classList.add('hidden');
+            const pos = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!drawing) return;
+            e.preventDefault();
+            const pos = getPos(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDraw() { drawing = false; }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        window.addEventListener('mouseup', stopDraw);
+
+        canvas.addEventListener('touchstart', startDraw, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        window.addEventListener('touchend', stopDraw);
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSigned = false;
+        }
+
+        document.getElementById('signForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!hasSigned) {
+                document.getElementById('sig-error').classList.remove('hidden');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = 'שולח הסכם חתום...';
+
+            const signatureData = canvas.toDataURL('image/png');
+            const signedDate = new Date().toISOString().split('T')[0];
+
+            const payload = {
+                name: document.getElementById('fullName').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                id_number: document.getElementById('idNumber').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                birthday: document.getElementById('birthday').value || '',
+                agreement_status: 'נחתם',
+                signed_at: signedDate,
+                signature_image: signatureData
+            };
+
+            try {
+                if (SIGN_MAKE_WEBHOOK_URL) {
+                    await fetch(SIGN_MAKE_WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                }
+            } catch (err) {
+                console.warn('Webhook send warning:', err);
+            }
+
+            document.getElementById('signed-date-text').innerText = new Date().toLocaleDateString('he-IL');
+            document.getElementById('signed-img-preview').src = signatureData;
+            document.getElementById('print-sig-preview').classList.remove('hidden');
+
+            document.getElementById('agreement-card').classList.add('hidden');
+            document.getElementById('success-card').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
