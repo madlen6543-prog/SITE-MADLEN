@@ -493,6 +493,18 @@
         // כתובת ה-Webhook הפעילה של Google Apps Script
         const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwwDtmFnUmZcyjksxobLXfk3QphmS7I0Ic3zmP9FWre9hXkgpBO2dbz0Ey5WEQT-Si5/exec";
 
+        // כתובת ה-Webhook של Make לחיבור ישיר ל-Notion (הדביקי כאן את הקישור שתקבלי מ-Make)
+        const MAKE_WEBHOOK_URL = "https://hook.eu2.make.com/necc485p7euchp68lmpxxlyj0q0smai5";
+
+        // זיהוי אוטומטי של מקור הגעה (אינסטגרם / טיקטוק) וסרטון מתוך הקישור
+        function getTrackingFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                platform: params.get('source') || params.get('utm_source') || 'ישיר',
+                video: params.get('video') || params.get('utm_content') || 'לא צוין'
+            };
+        }
+
         async function initFirebase() {
             try {
                 const config = {
@@ -522,7 +534,13 @@
             setTimeout(() => { adminClickCounter = 0; }, 3000);
         };
 
-        let leadData = { answers: {}, personal: {}, choice: '', timestamp: new Date() };
+        let leadData = { 
+            answers: {}, 
+            personal: {}, 
+            choice: '', 
+            tracking: getTrackingFromUrl(),
+            timestamp: new Date() 
+        };
 
         // רישום כניסות ואירועים ישירות ל-Google Sheets
         async function logEventToGoogleSheet(eventType, details = "") {
@@ -600,8 +618,11 @@
             leadData.answers[q] = v;
             showContextualFeedback(v);
             setTimeout(() => {
-                if (nextTarget === 'open') showStep('step-open');
-                else showStep('step-' + nextTarget);
+                if (nextTarget === 'open') {
+                    showStep('step-open');
+                } else {
+                    showStep('step-' + nextTarget);
+                }
             }, 380);
         }
 
@@ -651,11 +672,13 @@
                 expectations: expectations || 'לא צוין', 
                 connected: connected || 'לא צוין'
             };
+            leadData.choice = leadData.choice || 'השאיר פרטים (טרם בחר פעולה)';
             
             try { 
                 await initFirebase(); 
                 await saveToFirebase(); 
-                sendLeadToGoogleSheet(); // שליחה ישירה ל-Google Sheets והפעלת התראת מייל
+                sendLeadToGoogleSheet(); // שליחה ישירה ל-Google Sheets
+                sendLeadToMake('create'); // יצירת ליד חדש ב-Notion
             } catch (e) { 
                 console.warn("Save sync warning:", e); 
             } finally { 
@@ -690,10 +713,41 @@
             }
         }
 
+        // שליחת הליד ישירות ל-Make -> Notion (כולל זיהוי יצירה מול עדכון בחירת כפתור)
+        function sendLeadToMake(actionType = 'create') {
+            if (!MAKE_WEBHOOK_URL) return;
+            try {
+                fetch(MAKE_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    keepalive: true,
+                    body: JSON.stringify({
+                        action: actionType,
+                        lead_id: leadData.id || '',
+                        name: leadData.personal?.name || '',
+                        phone: leadData.personal?.phone || '',
+                        age: leadData.personal?.age || '',
+                        expectations: leadData.personal?.expectations || '',
+                        connected: leadData.personal?.connected || '',
+                        challenge: leadData.answers?.['האתגר המרכזי'] || '',
+                        where: leadData.answers?.['איפה זה מורגש'] || '',
+                        burning: leadData.answers?.['בוער לשנות'] || '',
+                        choice: leadData.choice || '',
+                        platform: leadData.tracking?.platform || 'ישיר',
+                        video: leadData.tracking?.video || 'לא צוין',
+                        submitted_at: new Date().toISOString()
+                    })
+                });
+            } catch (err) {
+                console.warn("Make webhook notice:", err);
+            }
+        }
+
         function handleDirectPayment() {
             leadData.choice = 'תשלום אונליין (Grow)'; 
             saveToFirebase();
             sendLeadToGoogleSheet();
+            sendLeadToMake('update');
             window.open('https://pay.grow.link/MTAzNjE5~bb842ce0b7152b2425e1ec2cf0d0a6a0-MzgzNzU1MQ', '_blank');
             showStep('step-success');
         }
@@ -702,6 +756,7 @@
             leadData.choice = 'בירור בוואטסאפ'; 
             saveToFirebase();
             sendLeadToGoogleSheet();
+            sendLeadToMake('update');
             const userName = leadData.personal?.name || '';
             const msg = `היי מדלן, עניתי עכשיו על השאלון ואשמח לבדוק איתך התאמה לפגישה ❤️${userName ? ` (שם: ${userName})` : ''}`;
             window.open(`https://wa.me/${myNumber}?text=${encodeURIComponent(msg)}`, '_blank');
@@ -718,6 +773,7 @@
             leadData.choice = 'התעניינות בליווי אישי'; 
             saveToFirebase();
             sendLeadToGoogleSheet();
+            sendLeadToMake('update');
             const userName = leadData.personal?.name || '';
             const msg = `היי מדלן, השלמתי עכשיו את השאלון ומעניין אותי לשמוע על ליווי אישי איתך 💜${userName ? ` (שם: ${userName})` : ''}`;
             window.open(`https://wa.me/${myNumber}?text=${encodeURIComponent(msg)}`, '_blank');
