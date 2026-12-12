@@ -55,6 +55,34 @@
                 <div class="header-bar w-full mt-4"></div>
             </div>
 
+            <!-- Agreement Summary Box (Elior-style) -->
+            <div class="bg-slate-50/90 border border-purple-100 rounded-2xl p-5 sm:p-6 space-y-3 text-sm sm:text-base">
+                <div class="flex items-center justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+                    <span class="text-slate-500 font-semibold">המאמנת</span>
+                    <span class="font-extrabold text-slate-900">מדלן פריד</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+                    <span class="text-slate-500 font-semibold">המתאמן(ת)</span>
+                    <span id="summary-client-name" class="font-extrabold text-slate-900">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+                    <span class="text-slate-500 font-semibold">תאריך תחילת התהליך</span>
+                    <span id="summary-start-date" class="font-bold text-slate-800">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+                    <span class="text-slate-500 font-semibold">מספר מפגשים</span>
+                    <span id="summary-sessions" class="font-bold text-slate-800">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+                    <span class="text-slate-500 font-semibold">תמורה</span>
+                    <span id="summary-price" class="font-bold text-slate-800 text-left">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                    <span class="text-slate-500 font-semibold">הערות</span>
+                    <span id="summary-notes" class="font-bold text-slate-800 text-left">—</span>
+                </div>
+            </div>
+
             <!-- Intro -->
             <div class="space-y-3 text-slate-700 leading-relaxed text-base">
                 <p class="font-bold text-slate-900 text-lg">איזה כיף שהצטרפת!</p>
@@ -69,8 +97,8 @@
             <div>
                 <h2 class="section-title">מסגרת התוכנית</h2>
                 <ul class="space-y-2 text-slate-700 list-disc list-inside leading-relaxed">
-                    <li><strong>מפגשים:</strong> הליווי כולל 8 מפגשים אישיים, אחת לשבוע, למשך 60 דקות מלאות לכל מפגש (למשך חודשיים).</li>
-                    <li><strong>מיקום וזמן:</strong> המפגשים יתקיימו אונליין ב-Zoom / Google Meet.</li>
+                    <li><strong>מפגשים:</strong> הליווי כולל מפגשים אישיים, אחת לשבוע, למשך 60 דקות מלאות לכל מפגש.</li>
+                    <li><strong>מיקום:</strong> המפגשים יתקיימו אונליין ב-Zoom / Google Meet.</li>
                     <li><strong>קביעת פגישות:</strong> כל פגישה נקבעת ומתואמת שבוע מראש, כדי לאפשר שריון מסודר של הזמן ביומן.</li>
                     <li><strong>המשכיות התהליך:</strong> בסוף המפגש האחרון נבדוק יחד את ההתקדמות והפערים, ונבחן אפשרות להמשך ליווי לפי הצורך.</li>
                 </ul>
@@ -123,7 +151,7 @@
             <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 space-y-2">
                 <div class="font-extrabold text-blue-950 text-lg">תשלום והחזרים</div>
                 <p class="text-slate-700 leading-relaxed">
-                    התשלום על התוכנית כולה מתבצע מראש בתשלום אחד לפי הסכום של <strong>3,600 ש"ח</strong> (או במקדמה כפי שסוכם).
+                    התשלום על התוכנית כולה מתבצע מראש בתשלום אחד או במקדמה כפי שסוכם.
                     ניתן לבטל את ההשתתפות ולקבל החזר כספי מלא עד למועד המפגש הראשון.
                 </p>
             </div>
@@ -132,15 +160,10 @@
             <form id="signForm" class="pt-4 border-t border-slate-200 space-y-5">
                 <h2 class="section-title">פרטים, אישור וחתימה</h2>
 
-                <div class="grid sm:grid-cols-2 gap-4">
+                <div class="space-y-4">
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1">שם מלא *</label>
-                        <input type="text" id="fullName" required placeholder="שם פרטי ומשפחה"
-                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1">טלפון *</label>
-                        <input type="tel" id="phone" required placeholder="050-0000000"
+                        <label class="block text-sm font-bold text-slate-700 mb-1">תעודת זהות *</label>
+                        <input type="text" id="idNumber" required inputmode="numeric" pattern="[0-9]{8,9}" placeholder="9 ספרות"
                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none text-left" dir="ltr">
                     </div>
                     <div>
@@ -149,18 +172,13 @@
                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none text-left" dir="ltr">
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1">תעודת זהות *</label>
-                        <input type="text" id="idNumber" required inputmode="numeric" pattern="[0-9]{8,9}" placeholder="9 ספרות"
-                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none text-left" dir="ltr">
+                        <label class="block text-sm font-bold text-slate-700 mb-1">תאריך יום הולדת (כדי שנדע לחגוג לך 🎂)</label>
+                        <input type="date" id="birthday"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none">
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-slate-700 mb-1">עיר מגורים *</label>
                         <input type="text" id="city" required placeholder="למשל: תל אביב"
-                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1">תאריך יום הולדת</label>
-                        <input type="date" id="birthday"
                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 outline-none">
                     </div>
                 </div>
@@ -222,12 +240,57 @@
         // הדביקי כאן את כתובת ה-Webhook החדשה מ-Make של תרחיש ההסכמים
         const SIGN_MAKE_WEBHOOK_URL = "https://hook.eu2.make.com/p3fasa78hnq16m0jli8iod492zlqdgrb";
 
-        // מילוי אוטומטי של שם וטלפון מתוך הקישור (למשל ?name=...&phone=...)
+        let clientName = '';
+        let clientPhone = '';
+        let agreementSessions = '';
+        let agreementPrice = '';
+        let agreementStartDate = '';
+        let agreementNotes = '';
+
+        // מילוי אוטומטי של כרטיסית הפרטים למעלה ושדות הטופס מתוך הקישור
         window.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
-            if (params.get('name')) document.getElementById('fullName').value = params.get('name');
-            if (params.get('phone')) document.getElementById('phone').value = params.get('phone');
+            const nameParam = params.get('name');
+            const summaryNameEl = document.getElementById('summary-client-name');
+
+            if (nameParam && nameParam.trim()) {
+                clientName = nameParam.trim();
+                summaryNameEl.innerText = clientName;
+            }
+            if (params.get('phone')) clientPhone = params.get('phone').trim();
             if (params.get('email')) document.getElementById('email').value = params.get('email');
+
+            const startParam = params.get('start_date');
+            if (startParam && startParam.trim()) {
+                agreementStartDate = startParam.trim();
+                document.getElementById('summary-start-date').innerText = agreementStartDate;
+            } else {
+                const todayStr = new Date().toLocaleDateString('he-IL');
+                agreementStartDate = todayStr;
+                document.getElementById('summary-start-date').innerText = todayStr;
+            }
+
+            const sessionsParam = params.get('sessions');
+            if (sessionsParam && sessionsParam.trim()) {
+                agreementSessions = sessionsParam.trim();
+                document.getElementById('summary-sessions').innerText = `${agreementSessions} מפגשים`;
+            }
+
+            const priceParam = params.get('price');
+            const notesParam = params.get('notes');
+            if (notesParam && notesParam.trim()) {
+                agreementNotes = notesParam.trim();
+            }
+
+            if (priceParam && priceParam.trim()) {
+                const cleanPrice = priceParam.replace(/[^0-9.,]/g, '');
+                agreementPrice = cleanPrice ? Number(cleanPrice.replace(/,/g, '')).toLocaleString('he-IL') : priceParam.trim();
+                document.getElementById('summary-price').innerText = `${agreementPrice} ש"ח`;
+            }
+            if (agreementNotes) {
+                document.getElementById('summary-notes').innerText = agreementNotes;
+            }
+
             resizeCanvas();
         });
 
@@ -313,12 +376,16 @@
             const signedDate = new Date().toISOString().split('T')[0];
 
             const payload = {
-                name: document.getElementById('fullName').value.trim(),
-                phone: document.getElementById('phone').value.trim(),
+                name: clientName,
+                phone: clientPhone,
                 email: document.getElementById('email').value.trim(),
                 id_number: document.getElementById('idNumber').value.trim(),
                 city: document.getElementById('city').value.trim(),
                 birthday: document.getElementById('birthday').value || '',
+                sessions: agreementSessions,
+                price: agreementPrice,
+                start_date: agreementStartDate,
+                notes: agreementNotes,
                 agreement_status: 'נחתם',
                 signed_at: signedDate,
                 signature_image: signatureData
