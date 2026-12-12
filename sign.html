@@ -6,6 +6,9 @@
     <title>הסכם ליווי אישי - מדלן פריד</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-compat.js"></script>
     <style>
         html, body {
             font-family: 'Assistant', sans-serif;
@@ -228,7 +231,10 @@
                     <div class="flex justify-between gap-4 border-b border-emerald-200/60 pb-2"><span class="text-slate-600 font-semibold">אימייל</span><span id="ro-email" class="font-bold text-slate-900" dir="ltr">—</span></div>
                     <div class="flex justify-between gap-4 border-b border-emerald-200/60 pb-2"><span class="text-slate-600 font-semibold">עיר מגורים</span><span id="ro-city" class="font-bold text-slate-900">—</span></div>
                     <div class="flex justify-between gap-4 border-b border-emerald-200/60 pb-2"><span class="text-slate-600 font-semibold">תאריך יום הולדת</span><span id="ro-birthday" class="font-bold text-slate-900">—</span></div>
-                    <div class="pt-1 text-emerald-900 font-extrabold text-center">✓ אושר ונחתם דיגיטלית בתאריך <span id="ro-signed-at"></span></div>
+                    <div class="pt-2 space-y-2 text-center">
+                        <div class="text-emerald-900 font-extrabold">✓ אושר ונחתם דיגיטלית בתאריך <span id="ro-signed-at"></span></div>
+                        <img id="ro-signature-img" class="hidden mx-auto h-24 border border-emerald-200 rounded-xl p-2 bg-white" alt="חתימת הלקוח/ה">
+                    </div>
                 </div>
                 <div class="text-center no-print pt-2">
                     <button type="button" onclick="window.print()" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-6 py-3 rounded-xl transition-all">
@@ -279,8 +285,29 @@
     </div>
 
     <script>
-        // הדביקי כאן את כתובת ה-Webhook החדשה מ-Make של תרחיש ההסכמים
         const SIGN_MAKE_WEBHOOK_URL = "https://hook.eu2.make.com/p3fasa78hnq16m0jli8iod492zlqdgrb";
+
+        let db, auth;
+        async function initFirebase() {
+            try {
+                const config = {
+                    apiKey: "AIzaSyA4rY0AWdiMsAgu9JSxlFuWqjGbhkkZ5mA",
+                    authDomain: "madlenfrid-566c9.firebaseapp.com",
+                    projectId: "madlenfrid-566c9",
+                    storageBucket: "madlenfrid-566c9.firebasestorage.app",
+                    messagingSenderId: "977309579368",
+                    appId: "1:977309579368:web:8a8fb197ff575f2872a3dd"
+                };
+                if (!firebase.apps.length) firebase.initializeApp(config);
+                auth = firebase.auth();
+                db = firebase.firestore();
+                db.settings({ experimentalForceLongPolling: true });
+                if (!auth.currentUser) await auth.signInAnonymously();
+            } catch (e) {
+                console.warn("Firebase init warning:", e);
+            }
+        }
+        initFirebase();
 
         let clientName = '';
         let clientPhone = '';
@@ -289,10 +316,40 @@
         let agreementStartDate = '';
         let agreementNotes = '';
 
-        // מילוי אוטומטי של כרטיסית הפרטים למעלה ושדות הטופס מתוך הקישור
-        window.addEventListener('DOMContentLoaded', () => {
+        function renderSignedView(data) {
+            const signedAtDisplay = data.signed_at_he || data.signed_at || new Date().toLocaleDateString('he-IL');
+            document.getElementById('summary-client-name').innerText = data.name || '—';
+            document.getElementById('summary-start-date').innerText = data.start_date || '—';
+            document.getElementById('summary-sessions').innerText = data.sessions ? `${data.sessions} מפגשים` : '—';
+            document.getElementById('summary-price').innerText = data.price ? `${data.price} ש"ח` : '—';
+            document.getElementById('summary-notes').innerText = data.notes || '—';
+
+            document.getElementById('signed-banner-date').innerText = signedAtDisplay;
+            document.getElementById('signed-banner').classList.remove('hidden');
+            document.getElementById('signForm').classList.add('hidden');
+            document.getElementById('signed-readonly-box').classList.remove('hidden');
+
+            document.getElementById('ro-name').innerText = data.name || '—';
+            document.getElementById('ro-phone').innerText = data.phone || '—';
+            document.getElementById('ro-id').innerText = data.id_number || '—';
+            document.getElementById('ro-email').innerText = data.email || '—';
+            document.getElementById('ro-city').innerText = data.city || '—';
+            document.getElementById('ro-birthday').innerText = data.birthday || '—';
+            document.getElementById('ro-signed-at').innerText = signedAtDisplay;
+
+            if (data.signature_image) {
+                const sigImg = document.getElementById('ro-signature-img');
+                sigImg.src = data.signature_image;
+                sigImg.classList.remove('hidden');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
             const params = new URLSearchParams(window.location.search);
-            const isSignedView = params.get('signed') === '1';
+            const signedId = params.get('id');
+            const isSignedView = params.get('signed') === '1' || Boolean(signedId);
+
+            // Check 72h expiration only for unsigned links
             const tsParam = params.get('ts');
             if (!isSignedView && tsParam && !isNaN(Number(tsParam))) {
                 const ageMs = Date.now() - Number(tsParam);
@@ -302,9 +359,27 @@
                     return;
                 }
             }
+
+            // If ?id=... is present, load full signed agreement (including signature image!) from Firebase
+            if (signedId) {
+                await initFirebase();
+                if (db) {
+                    try {
+                        const doc = await db.collection('artifacts').doc('madlenfrid-566c9')
+                            .collection('public').doc('data')
+                            .collection('signed_agreements').doc(signedId).get();
+                        if (doc.exists) {
+                            renderSignedView(doc.data());
+                            return;
+                        }
+                    } catch (err) {
+                        console.warn("Load signed agreement warning:", err);
+                    }
+                }
+            }
+
             const nameParam = params.get('name');
             const summaryNameEl = document.getElementById('summary-client-name');
-
             if (nameParam && nameParam.trim()) {
                 clientName = nameParam.trim();
                 summaryNameEl.innerText = clientName;
@@ -343,20 +418,20 @@
                 document.getElementById('summary-notes').innerText = agreementNotes;
             }
 
-            if (isSignedView) {
-                const signedAtDisplay = params.get('signed_at') || new Date().toLocaleDateString('he-IL');
-                document.getElementById('signed-banner-date').innerText = signedAtDisplay;
-                document.getElementById('signed-banner').classList.remove('hidden');
-                document.getElementById('signForm').classList.add('hidden');
-                document.getElementById('signed-readonly-box').classList.remove('hidden');
-
-                document.getElementById('ro-name').innerText = clientName || '—';
-                document.getElementById('ro-phone').innerText = clientPhone || '—';
-                document.getElementById('ro-id').innerText = params.get('id_number') || '—';
-                document.getElementById('ro-email').innerText = params.get('email') || '—';
-                document.getElementById('ro-city').innerText = params.get('city') || '—';
-                document.getElementById('ro-birthday').innerText = params.get('birthday') || '—';
-                document.getElementById('ro-signed-at').innerText = signedAtDisplay;
+            if (params.get('signed') === '1') {
+                renderSignedView({
+                    name: clientName,
+                    phone: clientPhone,
+                    start_date: agreementStartDate,
+                    sessions: agreementSessions,
+                    price: agreementPrice,
+                    notes: agreementNotes,
+                    id_number: params.get('id_number') || '',
+                    email: params.get('email') || '',
+                    city: params.get('city') || '',
+                    birthday: params.get('birthday') || '',
+                    signed_at_he: params.get('signed_at') || new Date().toLocaleDateString('he-IL')
+                });
             } else {
                 resizeCanvas();
             }
@@ -438,36 +513,20 @@
 
             const btn = document.getElementById('submitBtn');
             btn.disabled = true;
-            btn.innerText = 'שולח הסכם חתום...';
+            btn.innerText = 'שומר ושולח הסכם חתום...';
 
             const signatureData = canvas.toDataURL('image/png');
             const signedDate = new Date().toISOString().split('T')[0];
+            const signedDateHe = new Date().toLocaleDateString('he-IL');
 
             const emailVal = document.getElementById('email').value.trim();
             const idVal = document.getElementById('idNumber').value.trim();
             const cityVal = document.getElementById('city').value.trim();
             const birthdayVal = document.getElementById('birthday').value || '';
 
-            const signedParams = new URLSearchParams({
-                signed: '1',
-                name: clientName,
-                phone: clientPhone,
-                sessions: agreementSessions,
-                price: agreementPrice,
-                start_date: agreementStartDate,
-                notes: agreementNotes,
-                email: emailVal,
-                id_number: idVal,
-                city: cityVal,
-                birthday: birthdayVal,
-                signed_at: new Date().toLocaleDateString('he-IL')
-            });
-            const baseUrl = window.location.origin + window.location.pathname;
-            const signedUrl = baseUrl.startsWith('http')
-                ? `${baseUrl}?${signedParams.toString()}`
-                : `https://madlenfrid.netlify.app/sign.html?${signedParams.toString()}`;
-
-            const payload = {
+            const docId = 'sig_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 7);
+            const record = {
+                id: docId,
                 name: clientName,
                 phone: clientPhone,
                 email: emailVal,
@@ -480,8 +539,37 @@
                 notes: agreementNotes,
                 agreement_status: 'נחתם',
                 signed_at: signedDate,
-                signed_url: signedUrl,
+                signed_at_he: signedDateHe,
                 signature_image: signatureData
+            };
+
+            let signedUrl = `https://madlenfrid.netlify.app/sign.html?id=${docId}`;
+            try {
+                await initFirebase();
+                if (db) {
+                    await db.collection('artifacts').doc('madlenfrid-566c9')
+                        .collection('public').doc('data')
+                        .collection('signed_agreements').doc(docId).set({
+                            ...record,
+                            created_at: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                } else {
+                    const fallbackParams = new URLSearchParams({
+                        signed: '1', name: clientName, phone: clientPhone,
+                        sessions: agreementSessions, price: agreementPrice,
+                        start_date: agreementStartDate, notes: agreementNotes,
+                        email: emailVal, id_number: idVal, city: cityVal,
+                        birthday: birthdayVal, signed_at: signedDateHe
+                    });
+                    signedUrl = `https://madlenfrid.netlify.app/sign.html?${fallbackParams.toString()}`;
+                }
+            } catch (fbErr) {
+                console.warn('Firebase save warning:', fbErr);
+            }
+
+            const payload = {
+                ...record,
+                signed_url: signedUrl
             };
 
             try {
@@ -495,10 +583,6 @@
             } catch (err) {
                 console.warn('Webhook send warning:', err);
             }
-
-            document.getElementById('signed-date-text').innerText = new Date().toLocaleDateString('he-IL');
-            document.getElementById('signed-img-preview').src = signatureData;
-            document.getElementById('print-sig-preview').classList.remove('hidden');
 
             document.getElementById('agreement-card').classList.add('hidden');
             document.getElementById('success-card').classList.remove('hidden');
