@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>BEST OF YOU 2027 | מדלן פריד</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-compat.js"></script>
+
+    <style>
+        html, body {
+            font-family: 'Assistant', sans-serif;
+            background: #f8f7fc;
+            color: #1e293b;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+        input {
+            font-size: 16px !important;
+        }
+        .title-ombre {
+            background: linear-gradient(90deg, #9333ea, #ec4899, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #9333ea, #ec4899, #3b82f6);
+            border-radius: 999px;
+        }
+        .btn-ombre {
+            background: linear-gradient(90deg, #9333ea, #ec4899, #3b82f6);
+            color: #ffffff;
+            border-radius: 14px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 8px 20px rgba(147, 51, 234, 0.25);
+        }
+        .btn-ombre:hover:not(:disabled) {
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+        .btn-ombre:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+    </style>
+</head>
+<body class="py-8 px-4 min-h-screen flex flex-col items-center justify-center" dir="rtl">
+
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div id="toast-text" class="bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-lg"></div>
+    </div>
+
+    <main class="max-w-lg w-full space-y-4">
+
+        <!-- REGISTRATION CARD -->
+        <section id="register-view" class="bg-white rounded-3xl shadow-xl border border-purple-100 p-6 sm:p-9 space-y-6">
+            <div class="text-center space-y-2.5">
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                    <span class="title-ombre">BEST OF YOU 2027</span> <span>🥳</span>
+                </h1>
+                <p class="text-purple-700 font-bold text-sm sm:text-base">
+                    מדלן פריד | הדרכה חינמית בלייב בזום 🎥
+                </p>
+                <p class="text-slate-700 font-semibold text-sm sm:text-base leading-relaxed pt-1">
+                    איך להפסיק להיבלע באינטראקציות חברתיות, להשתחרר מהפחד של מה יחשבו עליי ולהתחיל ליצור קשרים אמיתיים מתוך ביטחון ואותנטיות.
+                </p>
+                <div class="header-bar w-full mt-3"></div>
+            </div>
+
+            <!-- Event Summary Box -->
+            <div class="bg-slate-50/90 border border-purple-100 rounded-2xl p-4 space-y-2 text-sm">
+                <div class="flex items-center justify-between gap-4 border-b border-slate-200/70 pb-2">
+                    <span class="text-slate-500 font-semibold">תאריך ושעה</span>
+                    <span class="font-bold text-slate-900">יום רביעי 30.12 | 19:00</span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                    <span class="text-slate-500 font-semibold">מיקום</span>
+                    <span class="font-bold text-slate-900">🎥 שידור חי בזום (חינם)</span>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-600 text-center leading-relaxed">
+                מלאו פרטים לשריון מקום, הוספה ליומן וקבלת קישור הזום + חוברת 2027 למייל:
+            </p>
+
+            <form id="webinar-form" class="space-y-4">
+                <div>
+                    <label for="reg-name" class="block text-xs font-bold text-slate-700 mb-1">שם מלא *</label>
+                    <input id="reg-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 bg-slate-50/60 focus:bg-white focus:border-purple-500 focus:outline-none" />
+                </div>
+
+                <div>
+                    <label for="reg-phone" class="block text-xs font-bold text-slate-700 mb-1">טלפון *</label>
+                    <input id="reg-phone" type="tel" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 bg-slate-50/60 focus:bg-white focus:border-purple-500 focus:outline-none text-right" />
+                </div>
+
+                <div>
+                    <label for="reg-email" class="block text-xs font-bold text-slate-700 mb-1">אימייל *</label>
+                    <input id="reg-email" type="email" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 bg-slate-50/60 focus:bg-white focus:border-purple-500 focus:outline-none text-right" />
+                </div>
+
+                <button id="submit-btn" type="submit" class="btn-ombre w-full py-3.5 font-extrabold text-base">
+                    שריינו לי מקום 🥳
+                </button>
+            </form>
+        </section>
+
+        <!-- SUCCESS CARD -->
+        <section id="success-view" class="hidden bg-white rounded-3xl shadow-xl border border-purple-100 p-6 sm:p-9 text-center space-y-5">
+            <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto">
+                🥳
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="text-2xl font-extrabold"><span class="title-ombre">המקום שלך שמור, <span id="success-name"></span>!</span></h2>
+                <div class="header-bar w-full"></div>
+                <p class="text-sm text-slate-600 leading-relaxed pt-2">
+                    נפגשים בלייב ביום רביעי <strong>30.12 בשעה 19:00</strong> 🎥<br>
+                    הקישור לזום יישלח אליך למייל ולקבוצת הווצאפ ביום ההדרכה.
+                </p>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a id="gcal-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-ombre py-3.5 px-4 font-bold text-sm flex items-center justify-center">
+                        יומן Google 📅
+                    </a>
+                    <button type="button" onclick="downloadAppleCalendar()" class="py-3.5 px-4 rounded-2xl font-bold text-sm text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 flex items-center justify-center transition-colors">
+                        יומן אייפון (Apple) 🍏
+                    </button>
+                </div>
+                <a href="https://chat.whatsapp.com/EDaM5pcnx85GXnkkJNQSt5?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl font-bold text-sm text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center transition-colors">
+                    כניסה לקבוצת הווצאפ
+                </a>
+            </div>
+        </section>
+
+        <!-- ADMIN LOGIN -->
+        <section id="admin-login-view" class="hidden bg-white rounded-3xl shadow-xl border border-purple-100 p-6 text-center space-y-3">
+            <h2 class="text-base font-extrabold text-purple-900">ניהול נרשמים</h2>
+            <input id="admin-pass" type="password" placeholder="סיסמה" class="w-full px-3.5 py-2.5 rounded-xl border border-purple-200 text-center focus:outline-none" />
+            <div class="flex gap-2">
+                <button onclick="checkAdminPass()" class="btn-ombre flex-1 py-2.5 font-bold text-sm">כניסה</button>
+                <button onclick="showRegisterView()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">חזרה</button>
+            </div>
+        </section>
+
+        <!-- ADMIN LIST -->
+        <section id="admin-view" class="hidden bg-white rounded-3xl shadow-xl border border-purple-100 p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                    <h2 class="text-base font-extrabold text-purple-900">נרשמי וובינר 30.12</h2>
+                    <p class="text-xs text-purple-700 font-semibold">סה״כ: <span id="admin-count">0</span></p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="exportCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">ייצוא לאקסל</button>
+                    <button onclick="showRegisterView()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">סגור</button>
+                </div>
+            </div>
+            <div id="admin-list" class="space-y-2 max-h-[55vh] overflow-y-auto"></div>
+        </section>
+
+        <footer class="text-center">
+            <p id="admin-trigger" class="text-[11px] text-slate-400 cursor-pointer select-none">
+                מדלן פריד • BEST OF YOU 2027
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        const TELEGRAM_BOT_TOKEN = "9236560257:AAGR8ULwVsLgZTl2Ir5AOls9P-p6s2T71c4";
+        const TELEGRAM_CHAT_ID = "1125739566";
+        const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwx6unfDnu3P-NG3pllAqthhaniGG33lknJtuXi5lMXZ4oYI7KR3sThVFJQz5e3dqJNag/exec";
+        const ADMIN_PASSWORD = "madlen2027";
+        const COLLECTION_PATH = "artifacts/madlenfrid-566c9/public/data/webinar_2027_registrations";
+
+        let db = null;
+        let auth = null;
+        let cachedRegistrations = [];
+        let adminClicks = 0;
+
+        async function initFirebase() {
+            try {
+                const config = {
+                    apiKey: "AIzaSyA4rY0AWdiMsAgu9JSxlFuWqjGbhkkZ5mA",
+                    authDomain: "madlenfrid-566c9.firebaseapp.com",
+                    projectId: "madlenfrid-566c9",
+                    storageBucket: "madlenfrid-566c9.firebasestorage.app",
+                    messagingSenderId: "977309579368",
+                    appId: "1:977309579368:web:8a8fb197ff575f2872a3dd"
+                };
+                if (!firebase.apps.length) firebase.initializeApp(config);
+                auth = firebase.auth();
+                db = firebase.firestore();
+                db.settings({ experimentalForceLongPolling: true });
+                if (!auth.currentUser) await auth.signInAnonymously();
+            } catch (e) { console.error("Firebase error:", e); }
+        }
+        initFirebase();
+
+        function buildGoogleCalendarUrl() {
+            const title = encodeURIComponent("הדרכת לייב: BEST OF YOU 2027 עם מדלן פריד");
+            const details = encodeURIComponent(
+                "הדרכה חינמית בזום (30.12 ב-19:00).\nקישור הזום יישלח בקבוצת הווצאפ:\nhttps://chat.whatsapp.com/EDaM5pcnx85GXnkkJNQSt5?s=cl&p=i&iam=2"
+            );
+            const location = encodeURIComponent("שידור חי בזום");
+            const dates = "20261230T170000Z/20261230T184500Z";
+            return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
+        }
+        document.getElementById("gcal-btn").href = buildGoogleCalendarUrl();
+
+        function downloadAppleCalendar() {
+            const ics = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Madlen Frid//BEST OF YOU 2027//HE",
+                "BEGIN:VEVENT",
+                "UID:best-of-you-2027-30122026@madlenfrid.netlify.app",
+                "DTSTAMP:20261213T000000Z",
+                "DTSTART:20261230T170000Z",
+                "DTEND:20261230T184500Z",
+                "SUMMARY:הדרכת לייב: BEST OF YOU 2027 עם מדלן פריד",
+                "DESCRIPTION:הדרכה חינמית בזום (30.12 ב-19:00). קישור הזום יישלח בקבוצת הווצאפ: https://chat.whatsapp.com/EDaM5pcnx85GXnkkJNQSt5?s=cl&p=i&iam=2",
+                "LOCATION:שידור חי בזום",
+                "BEGIN:VALARM",
+                "TRIGGER:-PT30M",
+                "ACTION:DISPLAY",
+                "DESCRIPTION:הדרכת BEST OF YOU 2027 מתחילה בעוד חצי שעה!",
+                "END:VALARM",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "best-of-you-2027.ics";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function getTrackingFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                source: params.get("source") || params.get("utm_source") || "ישיר",
+                video: params.get("video") || params.get("utm_content") || "לא צוין"
+            };
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-text").textContent = msg;
+            toast.classList.remove("opacity-0");
+            setTimeout(() => toast.classList.add("opacity-0"), 2800);
+        }
+
+        document.getElementById("webinar-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("submit-btn");
+            const name = document.getElementById("reg-name").value.trim();
+            const phone = document.getElementById("reg-phone").value.trim();
+            const email = document.getElementById("reg-email").value.trim();
+
+            if (!name || !phone || !email) return showToast("נא למלא את כל השדות");
+
+            btn.disabled = true;
+            btn.textContent = "שומר מקום...";
+
+            const tracking = getTrackingFromUrl();
+            const payload = {
+                name, phone, email,
+                source: tracking.source,
+                video: tracking.video,
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                if (db) {
+                    if (auth && !auth.currentUser) await auth.signInAnonymously();
+                    await db.collection(COLLECTION_PATH).add({
+                        ...payload,
+                        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                }
+            } catch (err) { console.error("Firestore error:", err); }
+
+            try {
+                const tgText = `🎟️ נרשמ/ה חדש/ה לוובינר 30.12!\n👤 שם: ${name}\n📱 טלפון: ${phone}\n📧 מייל: ${email}\n📣 מקור: ${tracking.source}`;
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: tgText })
+                });
+            } catch (err) { console.warn("Telegram error:", err); }
+
+            if (GOOGLE_SHEET_WEBHOOK_URL) {
+                try {
+                    fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                        method: "POST", mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) { console.warn("Sheet error:", err); }
+            }
+
+            document.getElementById("success-name").textContent = name.split(" ")[0];
+            document.getElementById("register-view").classList.add("hidden");
+            document.getElementById("success-view").classList.remove("hidden");
+        });
+
+        document.getElementById("admin-trigger").addEventListener("click", () => {
+            adminClicks++;
+            if (adminClicks >= 3) {
+                adminClicks = 0;
+                document.getElementById("register-view").classList.add("hidden");
+                document.getElementById("success-view").classList.add("hidden");
+                document.getElementById("admin-login-view").classList.remove("hidden");
+            }
+            setTimeout(() => { adminClicks = 0; }, 2500);
+        });
+
+        function showRegisterView() {
+            document.getElementById("admin-login-view").classList.add("hidden");
+            document.getElementById("admin-view").classList.add("hidden");
+            document.getElementById("register-view").classList.remove("hidden");
+        }
+
+        async function checkAdminPass() {
+            if (document.getElementById("admin-pass").value.trim() !== ADMIN_PASSWORD) return showToast("סיסמה שגויה");
+            document.getElementById("admin-login-view").classList.add("hidden");
+            document.getElementById("admin-view").classList.remove("hidden");
+            await loadRegistrations();
+        }
+
+        async function loadRegistrations() {
+            const listEl = document.getElementById("admin-list");
+            listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-4">טוען...</p>`;
+            try {
+                if (auth && !auth.currentUser) await auth.signInAnonymously();
+                const snap = await db.collection(COLLECTION_PATH).orderBy("createdAt", "desc").get();
+                cachedRegistrations = snap.docs.map(d => d.data());
+                document.getElementById("admin-count").textContent = cachedRegistrations.length;
+                if (!cachedRegistrations.length) {
+                    listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-4">עדיין אין נרשמים.</p>`;
+                    return;
+                }
+                listEl.innerHTML = cachedRegistrations.map((r, idx) => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-purple-100 text-right space-y-0.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-slate-900 text-sm">${idx + 1}. ${escapeHtml(r.name)}</span>
+                            <span class="text-[11px] text-purple-600">${escapeHtml(r.source || "ישיר")}</span>
+                        </div>
+                        <div class="text-xs text-slate-600" dir="ltr">${escapeHtml(r.phone)} • ${escapeHtml(r.email)}</div>
+                    </div>
+                `).join("");
+            } catch (err) {
+                listEl.innerHTML = `<p class="text-center text-xs text-red-500 py-4">שגיאה: ${err.message}</p>`;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function exportCSV() {
+            if (!cachedRegistrations.length) return showToast("אין נתונים");
+            const headers = ["שם מלא", "טלפון", "אימייל", "מקור", "תאריך"];
+            const rows = cachedRegistrations.map(r => [r.name, r.phone, r.email, r.source, r.createdAt]
+                .map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+            const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "webinar_30_12_registrations.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
