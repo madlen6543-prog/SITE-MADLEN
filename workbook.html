@@ -50,20 +50,14 @@
     }
     @page {
       size: A4;
-      margin: 14mm 15mm;
-      @top-left { content: none; }
-      @top-center { content: none; }
-      @top-right { content: none; }
-      @bottom-left { content: none; }
-      @bottom-center { content: none; }
-      @bottom-right { content: none; }
+      margin: 0;
     }
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      body { background: #ffffff !important; padding: 0 !important; }
+      body { background: #ffffff !important; padding: 14mm 15mm !important; }
       .title-ombre {
         background: none !important;
         -webkit-background-clip: initial !important;
