@@ -48,6 +48,16 @@
       font-size: 16px !important;
       line-height: 1.55;
     }
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
+      @top-left { content: none; }
+      @top-center { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-center { content: none; }
+      @bottom-right { content: none; }
+    }
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
@@ -63,6 +73,9 @@
       .no-print { display: none !important; }
       #part-1, #part-2, #part-3, #part-4 { display: block !important; opacity: 1 !important; }
       .card-print { box-shadow: none !important; border: 1px solid #e2d9f3 !important; }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .print-keep { break-inside: avoid; page-break-inside: avoid; }
+      .print-page-break { break-before: page; page-break-before: always; }
       textarea, input[type="text"] {
         border: none !important;
         border-bottom: 1px solid #cbd5e1 !important;
@@ -115,12 +128,12 @@
         חלק 1: סיכום 2026 - מה היה השנה?
       </h2>
 
-      <div>
+      <div class="print-keep">
         <label class="block text-sm font-bold text-slate-800 mb-1.5">1. איך הייתי מסכם/ת את 2026?</label>
         <textarea data-key="q1_summary" data-question="1. איך הייתי מסכם/ת את 2026?" rows="2" class="w-full rounded-xl border border-purple-200 bg-slate-50/60 p-3 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
       </div>
 
-      <div class="space-y-2">
+      <div class="print-keep space-y-2">
         <label class="block text-sm font-bold text-slate-800">2. חמישה דברים שאני הכי גאה בעצמי בהם השנה:</label>
         <div class="space-y-2">
           <div class="flex items-center gap-2"><span class="text-sm font-bold text-purple-700 w-5">1.</span><input type="text" data-key="q2_proud_1" data-question="2.1 דבר שאני גאה בו השנה" class="w-full rounded-xl border border-purple-200 bg-slate-50/60 px-3 py-2 focus:bg-white focus:border-purple-500 focus:outline-none" /></div>
@@ -131,17 +144,17 @@
         </div>
       </div>
 
-      <div>
+      <div class="print-keep">
         <label class="block text-sm font-bold text-slate-800 mb-1.5">3. מה היה הניצחון הכי גדול שלי ב-2026?</label>
         <textarea data-key="q3_win" data-question="3. מה היה הניצחון הכי גדול שלי ב-2026?" rows="2" class="w-full rounded-xl border border-purple-200 bg-slate-50/60 p-3 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
       </div>
 
-      <div>
+      <div class="print-keep">
         <label class="block text-sm font-bold text-slate-800 mb-1.5">4. מה למדתי על עצמי השנה - במיוחד מול אנשים ובתוך שיחות?</label>
         <textarea data-key="q4_learned" data-question="4. מה למדתי על עצמי השנה - במיוחד מול אנשים ובתוך שיחות?" rows="3" class="w-full rounded-xl border border-purple-200 bg-slate-50/60 p-3 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
       </div>
 
-      <div>
+      <div class="print-keep">
         <label class="block text-sm font-bold text-slate-800 mb-1">5. מה אני בוחר/ת להשאיר מאחור ב-2026 ולא לקחת איתי הלאה?</label>
         <p class="text-xs text-slate-500 mb-1.5">למשל: שתיקה מתוך פחד, ריצוי, שחזור שיחות בלילה, או השוואה לאחרים.</p>
         <textarea data-key="q5_leave" data-question="5. מה אני בוחר/ת להשאיר מאחור ב-2026 ולא לקחת איתי הלאה?" rows="2" class="w-full rounded-xl border border-purple-200 bg-slate-50/60 p-3 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
@@ -155,13 +168,13 @@
     </section>
 
     <!-- PART 2: EFRAT MODEL -->
-    <section id="part-2" class="hidden card-print bg-white rounded-3xl shadow-lg border border-purple-100 p-6 sm:p-8 space-y-5">
+    <section id="part-2" class="hidden print-page-break card-print bg-white rounded-3xl shadow-lg border border-purple-100 p-6 sm:p-8 space-y-5">
       <h2 class="text-xl sm:text-2xl font-extrabold text-purple-800 border-b-2 border-purple-200 pb-2">
         חלק 2: עבודת עומק - מודל אפר״ת (מתוך הוובינר)
       </h2>
 
       <!-- Reminder Box -->
-      <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-4 text-sm text-slate-700 leading-relaxed">
+      <div class="print-keep bg-purple-50/70 border border-purple-200 rounded-2xl p-4 text-sm text-slate-700 leading-relaxed">
         <div class="font-extrabold text-purple-900 mb-1">תזכורת: מה זה מודל אפר״ת?</div>
         כל דבר שקורה במציאות מקבל אצלנו סיפור פנימי בראש: "אוהבים אותי", "אני מקובל/ת", "רואים אותי", "אני לא שייך/ת". דווקא כשאנחנו שמים לזה לב ומביאים לזה מודעות, קל לנו יותר לעבוד עם זה וככה אנחנו מרגישים יותר ביטחון.
       </div>
@@ -170,19 +183,19 @@
       <div class="space-y-3">
         <div class="text-base font-extrabold text-purple-900">עבודה בפועל:</div>
         <div class="space-y-3">
-          <div class="bg-slate-50/70 rounded-2xl p-4 border border-purple-100 space-y-2">
+          <div class="print-keep bg-slate-50/70 rounded-2xl p-4 border border-purple-100 space-y-2">
             <div class="font-bold text-sm text-purple-900">א - אירוע (ספר/י על סיטואציה שהלחיצה אותך או שהייתה לא נעימה)</div>
             <textarea data-key="efrat_e1" data-question="עבודה בפועל: א - אירוע" rows="2" class="w-full rounded-xl border border-purple-200 bg-white p-2.5 focus:border-purple-500 focus:outline-none"></textarea>
           </div>
-          <div class="bg-slate-50/70 rounded-2xl p-4 border border-purple-100 space-y-2">
+          <div class="print-keep bg-slate-50/70 rounded-2xl p-4 border border-purple-100 space-y-2">
             <div class="font-bold text-sm text-purple-900">פ - פרשנות (מה היו המחשבות שלך בראש? למשל: "אני לא מספיק טוב/ה", "לא אכפת להם")</div>
             <textarea data-key="efrat_f1" data-question="עבודה בפועל: פ - פרשנות" rows="2" class="w-full rounded-xl border border-purple-200 bg-white p-2.5 focus:border-purple-500 focus:outline-none"></textarea>
           </div>
-          <div class="bg-slate-50/70 rounded-2xl p-4 border border-purple-100 space-y-2">
+          <div class="print-keep bg-slate-50/70 rounded-2xl p-4 border border-purple-100 space-y-2">
             <div class="font-bold text-sm text-purple-900">ר - רגש (איזה רגש עלה מתוך הסיפור הזה?)</div>
             <textarea data-key="efrat_r1" data-question="עבודה בפועל: ר - רגש" rows="2" class="w-full rounded-xl border border-purple-200 bg-white p-2.5 focus:border-purple-500 focus:outline-none"></textarea>
           </div>
-          <div class="bg-slate-50/70 rounded-2xl p-4 border border-purple-100 space-y-2">
+          <div class="print-keep bg-slate-50/70 rounded-2xl p-4 border border-purple-100 space-y-2">
             <div class="font-bold text-sm text-purple-900">ת - תגובה (איך הגבתי ופעלתי באותה סיטואציה?)</div>
             <textarea data-key="efrat_t1" data-question="עבודה בפועל: ת - תגובה" rows="2" class="w-full rounded-xl border border-purple-200 bg-white p-2.5 focus:border-purple-500 focus:outline-none"></textarea>
           </div>
@@ -190,7 +203,7 @@
       </div>
 
       <!-- Downward Arrow Transition -->
-      <div class="text-center py-1">
+      <div class="print-page-break print-keep text-center py-1">
         <div class="text-2xl font-extrabold text-purple-600 leading-none">↓</div>
         <div class="text-sm sm:text-base font-extrabold text-purple-900 mt-2">
           אחרי שהכרת את מודל אפר״ת, בוא/י נשנה את הסיפור הזה ביחד
@@ -201,14 +214,14 @@
       <div class="bg-purple-100/80 border-2 border-purple-300 rounded-2xl p-4 sm:p-6 space-y-2">
         <div class="text-sm font-extrabold text-purple-900 mb-2">מתוך האירוע ששיתפת:</div>
 
-        <div class="bg-white rounded-2xl p-4 border border-purple-200 space-y-1.5 shadow-sm">
+        <div class="print-keep bg-white rounded-2xl p-4 border border-purple-200 space-y-1.5 shadow-sm">
           <label class="block text-xs sm:text-sm font-bold text-purple-950">א - אירוע (רשום/רשמי שוב את האירוע שקרה)</label>
           <textarea data-key="efrat_e2" data-question="שינוי הסיפור: א - האירוע" rows="2" class="w-full rounded-xl border border-purple-200 bg-purple-50/30 p-2.5 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
         </div>
 
         <div class="text-center text-xl font-extrabold text-purple-700 leading-none py-1">↓</div>
 
-        <div class="bg-white rounded-2xl p-4 border border-purple-200 space-y-1.5 shadow-sm">
+        <div class="print-keep bg-white rounded-2xl p-4 border border-purple-200 space-y-1.5 shadow-sm">
           <label class="block text-xs sm:text-sm font-bold text-purple-950">פ - איזו עוד פרשנות יכולה להיות?</label>
           <p class="text-xs text-slate-500">למשל: "הם כל כך היו עסוקים בעצמם שהם לא שמו לב", או "היא הייתה ממש עייפה שהיא לא קלטה שהיא שכחה אותי".</p>
           <textarea data-key="efrat_f2" data-question="שינוי הסיפור: פ - איזו עוד פרשנות יכולה להיות?" rows="2" class="w-full rounded-xl border border-purple-200 bg-purple-50/30 p-2.5 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
@@ -216,28 +229,28 @@
 
         <div class="text-center text-xl font-extrabold text-purple-700 leading-none py-1">↓</div>
 
-        <div class="bg-white rounded-2xl p-4 border border-purple-200 space-y-1.5 shadow-sm">
+        <div class="print-keep bg-white rounded-2xl p-4 border border-purple-200 space-y-1.5 shadow-sm">
           <label class="block text-xs sm:text-sm font-bold text-purple-950">ר - רגש: כשאת/ה אוחז/ת בסיפור הזה, מה פתאום מרגישים אחרת?</label>
           <textarea data-key="efrat_r2" data-question="שינוי הסיפור: ר - מה פתאום מרגישים אחרת?" rows="2" class="w-full rounded-xl border border-purple-200 bg-purple-50/30 p-2.5 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
         </div>
 
         <div class="text-center text-xl font-extrabold text-purple-700 leading-none py-1">↓</div>
 
-        <div class="bg-white rounded-2xl p-4 border border-purple-200 space-y-1.5 shadow-sm">
+        <div class="print-keep bg-white rounded-2xl p-4 border border-purple-200 space-y-1.5 shadow-sm">
           <label class="block text-xs sm:text-sm font-bold text-purple-950">ת - מתוך אותו הרגש השונה, איך אפשר לפעול אחרת בסיטואציה הזאת?</label>
           <textarea data-key="efrat_t2" data-question="שינוי הסיפור: ת - איך אפשר לפעול אחרת?" rows="2" class="w-full rounded-xl border border-purple-200 bg-purple-50/30 p-2.5 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
         </div>
       </div>
 
       <!-- Example based on her story -->
-      <div class="bg-slate-50 border border-purple-100 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+      <div class="print-keep bg-slate-50 border border-purple-100 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
         <strong>דוגמה להשראה:</strong><br>
         הסיפור הישן: חברה שכחה להזמין אותי ← "לא אכפת לה ממני, אני לא שייך/ת" ← פגיעות והתרחקות.<br>
         הסיפור החדש: "היא הייתה ממש עייפה ולא קלטה, או שכולם היו עסוקים בעצמם ולא שמו לב" ← הקלה ושקט ← לשלוח הודעה פשוטה ולשאול מה נשמע.
       </div>
 
       <!-- Silence vs Vulnerability (plain, unboxed) -->
-      <div class="pt-2 space-y-2">
+      <div class="print-keep pt-2 space-y-2">
         <div class="font-extrabold text-sm text-purple-900">מחיר השתיקה מול כוח הפגיעות</div>
         <p class="text-sm text-slate-600 leading-relaxed">
           דווקא כשאנחנו מבינים את הסיפור שלנו בראש, הרבה יותר קל לנו לעבוד עליו - וזה מביא איתו יותר ביטחון וביטוי עצמי כשאנחנו מול אנשים.
@@ -254,7 +267,7 @@
     </section>
 
     <!-- PART 3: 3-STEP TOOL WITH OMBRE NUMBERS (PINK -> PURPLE -> BLUE) -->
-    <section id="part-3" class="hidden card-print bg-white rounded-3xl shadow-lg border border-purple-100 p-6 sm:p-8 space-y-4">
+    <section id="part-3" class="hidden print-page-break card-print bg-white rounded-3xl shadow-lg border border-purple-100 p-6 sm:p-8 space-y-4">
       <h2 class="text-xl sm:text-2xl font-extrabold text-purple-800 border-b-2 border-purple-200 pb-2">
         חלק 3: נוסחת 3 השלבים לשיחה
       </h2>
@@ -263,7 +276,7 @@
         <div class="flex gap-3 items-start"><span class="step-ombre w-8 h-8 rounded-full font-extrabold flex items-center justify-center shrink-0">2</span><div><strong>הקשבה ושאלת המשך:</strong> לא לתכנן תשובה בראש, אלא להיתפס על מילה אחת שאמר ולשאול עליה עוד.</div></div>
         <div class="flex gap-3 items-start"><span class="step-ombre w-8 h-8 rounded-full font-extrabold flex items-center justify-center shrink-0">3</span><div><strong>שיתוף מעצמי:</strong> להוסיף משפט קצר ואמיתי מהחוויה שלי כדי שהשיחה תהפוך להדדית.</div></div>
       </div>
-      <div>
+      <div class="print-keep">
         <label class="block text-sm font-bold text-slate-800 mb-1.5">גישה חדשה שאיתה אני מגיע/ה לשיחה הבאה:</label>
         <textarea data-key="q_approach" data-question="גישה חדשה שאיתה אני מגיע/ה לשיחה הבאה:" rows="3" class="w-full rounded-xl border border-purple-200 bg-slate-50/60 p-3 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
       </div>
@@ -276,22 +289,22 @@
     </section>
 
     <!-- PART 4: VISION 2027 & INSIGHTS -->
-    <section id="part-4" class="hidden card-print bg-white rounded-3xl shadow-lg border border-purple-100 p-6 sm:p-8 space-y-5">
+    <section id="part-4" class="hidden print-page-break card-print bg-white rounded-3xl shadow-lg border border-purple-100 p-6 sm:p-8 space-y-5">
       <h2 class="text-xl sm:text-2xl font-extrabold text-purple-800 border-b-2 border-purple-200 pb-2">
         חלק 4: החזון שלי לשנת 2027
       </h2>
 
-      <div>
+      <div class="print-keep">
         <label class="block text-sm font-bold text-slate-800 mb-1.5">1. מה הדבר שהכי בא לי להגשים ב-2027? (בקשרים, בעשייה ובאיך שאני מרגיש/ה)</label>
         <textarea data-key="q_vision" data-question="1. מה הדבר שהכי בא לי להגשים ב-2027?" rows="3" class="w-full rounded-xl border border-purple-200 bg-slate-50/60 p-3 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
       </div>
 
-      <div>
+      <div class="print-keep">
         <label class="block text-sm font-bold text-slate-800 mb-1.5">2. איך אני עושה את זה בפועל? (3 צעדים קטנים ומציאותיים לחודש הקרוב)</label>
         <textarea data-key="q_steps" data-question="2. איך אני עושה את זה בפועל? (3 צעדים לחודש הקרוב)" rows="3" class="w-full rounded-xl border border-purple-200 bg-slate-50/60 p-3 focus:bg-white focus:border-purple-500 focus:outline-none"></textarea>
       </div>
 
-      <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-5 space-y-3">
+      <div class="print-keep bg-purple-50/70 border border-purple-200 rounded-2xl p-5 space-y-3">
         <h3 class="font-extrabold text-purple-900 text-base">רגע של כנות: מה אם לא היית עושה את 2027 לבד?</h3>
         <p class="text-sm text-slate-700">להבין לבד זה צעד ראשון, אבל ביטחון אמיתי נבנה כשמתרגלים פנים מול פנים, במקום בטוח שבו מבינים אותך.</p>
         <label class="block text-xs sm:text-sm font-bold text-slate-800">מה היה משתנה אצלי אם הייתי מתרגל/ת נוכחות וחיבור בקבוצה אינטימית (8-10 משתתפים) במשך 6 מפגשים?</label>
@@ -299,7 +312,7 @@
       </div>
 
       <!-- Insights & Free Notes section -->
-      <div class="bg-slate-50/70 border border-purple-100 rounded-2xl p-5 space-y-3">
+      <div class="print-keep bg-slate-50/70 border border-purple-100 rounded-2xl p-5 space-y-3">
         <h3 class="font-extrabold text-purple-900 text-base">תובנות ודברים שאני לוקח/ת מתוך הוובינר והחוברת הזו בשביל עצמי</h3>
         <label class="block text-xs sm:text-sm font-bold text-slate-800">הערות:</label>
         <textarea data-key="q_notes" data-question="תובנות והערות שאני לוקח/ת מהוובינר ומהחוברת:" rows="4" class="w-full rounded-xl border border-purple-200 bg-white p-3 focus:border-purple-500 focus:outline-none"></textarea>
