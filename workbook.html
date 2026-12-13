@@ -49,7 +49,17 @@
       line-height: 1.55;
     }
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body { background: #ffffff !important; padding: 0 !important; }
+      .title-ombre {
+        background: none !important;
+        -webkit-background-clip: initial !important;
+        -webkit-text-fill-color: #7c3aed !important;
+        color: #7c3aed !important;
+      }
       .no-print { display: none !important; }
       #part-1, #part-2, #part-3, #part-4 { display: block !important; opacity: 1 !important; }
       .card-print { box-shadow: none !important; border: 1px solid #e2d9f3 !important; }
@@ -71,15 +81,11 @@
 
     <!-- HERO -->
     <section class="card-print bg-white rounded-3xl shadow-xl border border-purple-100 p-6 sm:p-9 space-y-4 relative">
-      <!-- Top Action Buttons: Print + Download for iPad -->
-      <div class="no-print flex flex-wrap items-center justify-end gap-2">
-        <button type="button" onclick="printWorkbook()" class="px-3.5 py-1.5 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-bold text-purple-900 flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+      <!-- Top Action Button: Print / iPad PDF -->
+      <div class="no-print flex items-center justify-end">
+        <button type="button" onclick="printWorkbook()" class="px-4 py-2 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-bold text-purple-900 flex items-center gap-1.5 shadow-sm transition cursor-pointer">
           <span>🖨️</span>
-          <span>לחיצה להדפסת הקובץ</span>
-        </button>
-        <button type="button" onclick="printWorkbook()" class="px-3.5 py-1.5 rounded-full bg-pink-50 hover:bg-pink-100 border border-pink-200 text-xs font-bold text-pink-900 flex items-center gap-1.5 shadow-sm transition cursor-pointer">
-          <span>📱</span>
-          <span>לחיצה להורדת הקובץ לשימוש באייפד</span>
+          <span>להדפסה או לכתיבה באייפד (PDF)</span>
         </button>
       </div>
 
@@ -98,7 +104,7 @@
       <div class="no-print pt-3 text-center space-y-2">
         <div id="hero-arrow" class="text-2xl animate-bounce">⬇️</div>
         <button id="toggle-workbook-btn" type="button" onclick="toggleWorkbook()" class="btn-ombre px-8 py-3 text-base font-extrabold cursor-pointer">
-          תלחצו עליי ✨
+          לענות כאן ולשמור ✨
         </button>
       </div>
     </section>
@@ -328,7 +334,7 @@
         toggleBtn.textContent = "חזרה אחורה ⬆️";
         heroArrow.classList.add("hidden");
       } else {
-        toggleBtn.textContent = "תלחצו עליי ✨";
+        toggleBtn.textContent = "לענות כאן ולשמור ✨";
         heroArrow.classList.remove("hidden");
       }
     }
